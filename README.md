@@ -16,8 +16,10 @@ The panels share a static waveform that changes color at each door. Opposite cor
 
 ## Edit the site
 
-- `index.php` contains the header, navigation, and gateway shell.
+- `index.php` loads the shared PHP templates.
+- `shared/rooms.php` defines room titles, colors, and icons.
+- `shared/templates/` renders the header, gateway, rooms, icons, waves, and footer.
 - `styles.css` controls the layout, typography, panel edges, and transitions.
-- `script.js` defines room titles, colors, and icons in `rooms`. The `buildRoom` function renders the shared page layout and placeholder text.
+- `script.js` handles interaction, navigation, and transitions.
 
-If panel widths or gaps change, update the spacing in `waves` to keep the curves aligned across the desktop layout.
+If panel widths or gaps change, update the spacing in `shared/templates/wave.php` to keep the curves aligned across the desktop layout.

@@ -1,0 +1,1 @@
+<main aria-label="Portfolio destinations"><?php foreach ($rooms as $i => [$name, $color, $base, $category, $first, $second, $art]): ?><?php require __DIR__ . '/room.php'; ?><?php endforeach; ?></main>

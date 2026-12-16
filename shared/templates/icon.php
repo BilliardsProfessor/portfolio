@@ -1,0 +1,1 @@
+<svg class="icon" aria-hidden="true" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="60" cy="60" r="50" opacity=".3" stroke-width=".6"/><circle cx="60" cy="60" r="56" stroke-dasharray="1 5.28" opacity=".6"/><path d="M60 0v9m0 102v9M0 60h9m102 0h9"/><?= $art ?></svg>

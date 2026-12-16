@@ -1,0 +1,1 @@
+<footer><span>Choose a destination</span></footer>
