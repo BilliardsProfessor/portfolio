@@ -4,7 +4,7 @@ My portfolio brings together software projects, fiction and articles, billiards 
 
 ## Run locally
 
-Open `index.html` in a modern browser. The site uses plain HTML, CSS, JavaScript, and inline SVG. No dependencies or build step are required.
+Run the site through a PHP-enabled web server (such as XAMPP). The site uses PHP, HTML, CSS, JavaScript, and inline SVG. No additional dependencies or build step are required.
 
 With XAMPP, place the repository in `C:\xampp\htdocs\portfolio`, start Apache, and visit [localhost/portfolio](http://localhost/portfolio/).
 
@@ -16,7 +16,7 @@ The panels share a static waveform that changes color at each door. Opposite cor
 
 ## Edit the site
 
-- `index.html` contains the header, navigation, and gateway shell.
+- `index.php` contains the header, navigation, and gateway shell.
 - `styles.css` controls the layout, typography, panel edges, and transitions.
 - `script.js` defines room titles, colors, and icons in `rooms`. The `buildRoom` function renders the shared page layout and placeholder text.
 
