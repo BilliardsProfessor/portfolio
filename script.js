@@ -1,6 +1,32 @@
 const main=document.querySelector('main');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current=null, timer, leaving=false;
+const rootUrl=new URL(document.body.dataset.root,location.href);
+const slugs=['development','writing','billiards','professional'];
+function recordRoom(panel){
+ const slug=panel?slugs[[...main.children].indexOf(panel)]:'';
+ const url=new URL(slug==='development'?'development/':'./',rootUrl);
+ if(slug&&slug!=='development')url.hash=slug;
+ if(location.href!==url.href)history.pushState(null,'',url);
+}
+function restoreRoom(){
+ clearTimeout(timer);
+ leaving=false;
+ const slug=location.pathname.replace(/index\.php$/,'').endsWith('/development/')?'development':location.hash.slice(1);
+ const panel=main.children[slugs.indexOf(slug)];
+ if(panel){
+  main.classList.add('switching');
+  select(panel);
+  void main.offsetWidth;
+  main.classList.remove('switching');
+ }else if(current){
+  main.classList.remove('wide');
+  home.disabled=true;
+  current.querySelector('article').inert=true;
+  reset();
+ }
+}
+
 function peek(event){
  if(current||event.pointerType==='touch'||(event.type==='focus'&&!event.target.matches(':focus-visible')))return;
  event.currentTarget.closest('section').classList.add('peek');
@@ -24,6 +50,7 @@ function select(panel){
 function enter(event){
  if(current)return;
  select(event.currentTarget.closest('section'));
+ recordRoom(current);
  timer=setTimeout(arrive,reduced.matches?0:665);
 }
 function arrive(){
@@ -35,6 +62,7 @@ function switchRoom(event){
  const next=main.children[links.indexOf(event.currentTarget)];
  main.classList.add('switching');
  select(next);
+ recordRoom(next);
  next.querySelector('article').scrollTop=0;
  void main.offsetWidth;
  main.classList.remove('switching');
@@ -42,6 +70,7 @@ function switchRoom(event){
 function back(){
  if(!current||leaving)return;
  leaving=true;
+ recordRoom(null);
  clearTimeout(timer);
  current.querySelector('article').inert=true;
  main.classList.remove('wide');
@@ -54,6 +83,7 @@ function reset(){
   panel.className='';
   panel.querySelector('.door').inert=false;
  }
+ for(const link of links)link.removeAttribute('aria-current');
  current.querySelector('.door').focus({preventScroll:true});
  current=null;
  leaving=false;
@@ -73,3 +103,5 @@ function wireEvents(){
  document.addEventListener('keydown',escapeRoom);
 }
 wireEvents();
+window.addEventListener('popstate',restoreRoom);
+restoreRoom();

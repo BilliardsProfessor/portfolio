@@ -23,3 +23,5 @@ The panels share a static waveform that changes color at each door. Opposite cor
 - `script.js` handles interaction, navigation, and transitions.
 
 If panel widths or gaps change, update the spacing in `shared/templates/wave.php` to keep the curves aligned across the desktop layout.
+
+Development has its own entry point at `/portfolio/development/`. Its content and stylesheet live in `development/`. Other rooms use gateway hash URLs until their own routes are added. Browser Back and Forward restore the selected room.
