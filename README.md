@@ -1,27 +1,39 @@
 # Michael Glass | Portfolio
 
-My portfolio brings together software projects, fiction and articles, billiards instruction, and professional experience. The gateway is working. The four rooms still use placeholder copy.
+A personal portfolio of software development, writing, billiards instruction, and professional experience. The four-room animated gateway works; room content is still mostly placeholder material.
 
-## Run locally
+## Project planning
 
-Run the site through a PHP-enabled web server (such as XAMPP). The site uses PHP, HTML, CSS, JavaScript, and inline SVG. No additional dependencies or build step are required.
+The upcoming version 1.0 is a **MySQL-backed, owner-managed portfolio** with content cards/detail pages, a configurable public experience, curated admission invitations, and email delivery. These capabilities are **planned, not yet implemented**.
 
-With XAMPP, place the repository in `C:\xampp\htdocs\portfolio`, start Apache, and visit [localhost/portfolio](http://localhost/portfolio/).
+- [Agreed requirements and v1.0 acceptance criteria](docs/requirements.md)
+- [Architecture notes and open decisions](docs/architecture.md)
+- [Incremental roadmap and deferred ideas](docs/roadmap.md)
+- [Initial project/content plan](docs/content-plan.md)
 
-## Explore the gateway
+Primary goal: share a polished portfolio with hiring managers soon, without expanding the project into another months-long application build.
 
-Hover over a door to preview the room without moving the other panels. Click, tap, or press Enter on a focused door to enter. Use the header icons to switch rooms. Select Michael Glass or Gateway, or press Escape, to return.
+## Run the existing gateway locally
 
-The panels share a static waveform that changes color at each door. Opposite corners are chamfered and square off as a room opens. On narrow portrait screens the panels stack vertically. The interface respects reduced motion preferences.
+Run the site through a PHP-enabled web server such as XAMPP. The current gateway uses PHP, HTML, CSS, JavaScript and inline SVG; it does **not** yet need MySQL, dependencies, or a build step.
 
-## Edit the site
+With XAMPP, place this repository in `C:\xampp\htdocs\portfolio`, start Apache, and visit [localhost/portfolio](http://localhost/portfolio/).
 
-- `index.php` loads the shared PHP templates.
-- `shared/rooms.php` defines room titles, colors, and icons.
-- `shared/templates/` renders the header, gateway, rooms, icons, waves, and footer.
-- `styles.css` controls the layout, typography, panel edges, and transitions.
-- `script.js` handles interaction, navigation, and transitions.
+Hover over a door to preview a room without moving the other panels. Click, tap or press Enter on a focused door to enter. Use header icons to switch rooms. Select Michael Glass/Gateway or press Escape to return.
 
-If panel widths or gaps change, update the spacing in `shared/templates/wave.php` to keep the curves aligned across the desktop layout.
+The panels share a static waveform that changes color at each door. Opposite corners are chamfered and square off as a room opens. On narrow portrait screens panels stack vertically; reduced-motion preferences are supported.
 
-Development has its own entry point at `/portfolio/development/`. Its content and stylesheet live in `development/`. Other rooms use gateway hash URLs until their own routes are added. Browser Back and Forward restore the selected room.
+## Existing code map
+
+- `index.php`: loads shared PHP templates.
+- `shared/rooms.php`: room titles, colors and icons.
+- `shared/templates/`: header, gateway, rooms, icons, waves and footer.
+- `styles.css`: layout, typography, panel edges and transitions.
+- `script.js`: interactions, history and transitions.
+- `development/`: direct Development route and local content/style placeholders.
+
+Development has a direct URL at `/portfolio/development/`. Other rooms currently use gateway hash URLs; browser Back/Forward restores the selected room. If panel widths or gaps change, update `shared/templates/wave.php` to keep the curves aligned.
+
+## Security and deployment note
+
+This is a **public GitHub repository**. Never commit SMTP credentials, database passwords, real admission tokens or private content. The `.gitignore` excludes typical local configuration, dependency and runtime directories. Hosting settings and email capabilities need verification before backend implementation.

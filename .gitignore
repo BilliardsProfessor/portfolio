@@ -1,0 +1,14 @@
+# Local configuration, credentials and runtime files
+.env
+.env.*
+!.env.example
+config/local.php
+config/secrets.php
+/vendor/
+/node_modules/
+/storage/
+/uploads/
+/tmp/
+*.log
+.DS_Store
+Thumbs.db
